@@ -1,4 +1,4 @@
-import { mount, signal, View } from "nsh";
+import { mount, Scroll, signal, Text, View } from "nsh";
 import {
   ActionSheet,
   Avatar,
@@ -121,7 +121,7 @@ export default function App() {
     <View class="h-full flex-col bg-[#f5f5f5]">
       <NavBar title="nsh-antd-mobile" right="更多" onBack={() => {}} />
 
-      <View class="flex-1 overflow-y-auto">
+      <Scroll class="flex-1">
         <NoticeBar content="按 ant-design-mobile v5.43 规范实现，浅色与深色同源。" color="info" />
 
         <Tabs items={tabs} activeKey={page()} onChange={({ key }) => page.set(key)} />
@@ -148,7 +148,7 @@ export default function App() {
               <GridItem span={1}>
                 <View class="items-center py-2">
                   <Avatar name="张三" size={44} />
-                  <View class="text-xs mt-1">头像</View>
+                  <View class="text-xs mt-1"><Text>头像</Text></View>
                 </View>
               </GridItem>
               <GridItem span={1}>
@@ -156,19 +156,19 @@ export default function App() {
                   <Badge content="9">
                     <View class="w-10 h-10 rounded bg-[#e7f1ff]" />
                   </Badge>
-                  <View class="text-xs mt-1">徽标</View>
+                  <View class="text-xs mt-1"><Text>徽标</Text></View>
                 </View>
               </GridItem>
               <GridItem span={1}>
                 <View class="items-center py-2">
                   <ProgressCircle percent={66} size={50} />
-                  <View class="text-xs mt-1">环形</View>
+                  <View class="text-xs mt-1"><Text>环形</Text></View>
                 </View>
               </GridItem>
               <GridItem span={1}>
                 <View class="items-center py-2">
                   <SpinLoading size={32} />
-                  <View class="text-xs mt-1">加载</View>
+                  <View class="text-xs mt-1"><Text>加载</Text></View>
                 </View>
               </GridItem>
             </Grid>
@@ -176,7 +176,7 @@ export default function App() {
             <Divider content="List" contentPosition="left" />
             <List header="卡片列表" mode="card">
               <ListItem title="标题" description="描述" arrow extra="额外" onPress={() => {}}>
-                <Tag color="primary">标签</Tag>
+                <Tag color="primary"><Text>标签</Text></Tag>
               </ListItem>
               <ListItem title="含前缀" prefix={<View class="w-6 h-6 rounded bg-[#f5f5f5]" />} arrow />
               <ListItem title="禁用项" description="不可点击" disabled />
@@ -189,13 +189,13 @@ export default function App() {
             <Divider content="Data display" contentPosition="left" />
             <View class="px-3 flex-col gap-3">
               <Card title="卡片标题" extra="更多">
-                <View class="text-sm text-[#666666]">卡片内容，8pt 圆角、12pt 内边距。</View>
+                <View class="text-sm text-[#666666]"><Text>卡片内容，8pt 圆角、12pt 内边距。</Text></View>
               </Card>
               <Space gap={8}>
-                <Tag color="primary" fill="solid">主色</Tag>
-                <Tag color="success">成功</Tag>
-                <Tag color="warning">警告</Tag>
-                <Tag color="danger" round>危险</Tag>
+                <Tag color="primary" fill="solid"><Text>主色</Text></Tag>
+                <Tag color="success"><Text>成功</Text></Tag>
+                <Tag color="warning"><Text>警告</Text></Tag>
+                <Tag color="danger" round><Text>危险</Text></Tag>
               </Space>
               <ProgressBar percent={60} />
               <Skeleton title={true} rows={2} />
@@ -272,10 +272,10 @@ export default function App() {
             <View class="px-3">
               <Collapse>
                 <CollapsePanel title="折叠面板一" expanded={true}>
-                  <View class="text-sm">面板内容</View>
+                  <View class="text-sm"><Text>面板内容</Text></View>
                 </CollapsePanel>
                 <CollapsePanel title="折叠面板二">
-                  <View class="text-sm">面板内容</View>
+                  <View class="text-sm"><Text>面板内容</Text></View>
                 </CollapsePanel>
               </Collapse>
             </View>
@@ -319,20 +319,20 @@ export default function App() {
             <Divider content="WaterMark & Footer" contentPosition="left" />
             <WaterMark content="nsh-antd-mobile">
               <View class="h-24 items-center justify-center">
-                <View class="text-sm text-[#999999]">水印容器</View>
+                <View class="text-sm text-[#999999]"><Text>水印容器</Text></View>
               </View>
             </WaterMark>
             <Footer label="nsh-antd-mobile" content="MIT · yipanbo" />
           </View>
         ) : null}
         <SafeArea position="bottom" />
-      </View>
+      </Scroll>
 
       <TabBar items={tabBar} activeKey={page()} safeArea={true} onChange={({ key }) => page.set(key)} />
 
       <Popup visible={popup()} position="bottom" radius={8} closable={true} onVisibleChange={({ visible }) => popup.set(visible)} onClose={() => popup.set(false)}>
         <View class="p-4">
-          <View class="text-base mb-2">底部弹出层</View>
+          <View class="text-base mb-2"><Text>底部弹出层</Text></View>
           <Button block color="primary" label="关闭" onPress={() => popup.set(false)} />
         </View>
       </Popup>

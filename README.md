@@ -157,6 +157,8 @@ examples/gallery          TSX gallery app (nsh.json + App.tsx + test)
 cargo check            # compile the module
 cargo test --lib       # token unit tests
 cargo fmt --check      # formatting gate (also in CI)
+nsh check examples/gallery                # TSX type check of the gallery
+nsh test examples/gallery                 # headless render test (nsh/test)
 nsh run examples/gallery --target macos   # open the gallery
 ```
 

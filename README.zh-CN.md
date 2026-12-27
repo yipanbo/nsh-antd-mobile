@@ -157,6 +157,8 @@ examples/gallery          TSX 示例应用（nsh.json + App.tsx + 测试）
 cargo check            # 编译模块
 cargo test --lib       # token 单测
 cargo fmt --check      # 格式门禁（CI 同款）
+nsh check examples/gallery                # 示例的 TSX 类型检查
+nsh test examples/gallery                 # 无头渲染测试（nsh/test）
 nsh run examples/gallery --target macos   # 打开示例
 ```
 
