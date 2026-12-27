@@ -21,11 +21,14 @@ use crate::tokens;
 pub struct MaskProps {
     /// 0–1 black veil (antd-mobile's default is `rgba(0,0,0,0.55)`).
     #[prop(default = 0.55)]
+    /// Veil strength from 0 to 1.
     pub opacity: Prop<f32>,
     /// Draw it on the overlay layer above the whole app (default true).
     #[prop(default = true)]
+    /// Draw on the overlay layer.
     pub full_screen: Prop<bool>,
     #[prop(default)]
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -88,18 +91,24 @@ pub enum PopupPosition {
 pub struct PopupProps {
     /// Controlled visibility.
     #[prop(default)]
+    /// Controlled visibility.
     pub visible: Prop<bool>,
     #[prop(default)]
+    /// Edge the panel slides from.
     pub position: Prop<PopupPosition>,
     /// Corner radius in points on the side that faces the screen.
     #[prop(default = 8.0)]
+    /// Corner radius in points.
     pub radius: Prop<f32>,
     /// Draw the `×` close button.
     #[prop(default)]
+    /// Draw the close button.
     pub closable: Prop<bool>,
     /// A press on the veil closes it (default true).
     #[prop(default = true)]
+    /// A press on the veil closes it.
     pub mask_closable: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -108,6 +117,7 @@ pub struct PopupProps {
 pub enum PopupEvent {
     /// The sheet asked to close (veil, swipe, Escape, close button).
     #[args(visible)]
+    /// Emitted when the surface asks to open or close.
     VisibleChange(bool),
     /// The `×` was pressed.
     Close,
@@ -184,10 +194,13 @@ pub fn Popup(props: PopupProps, cx: Scope<PopupEvent>) -> impl IntoElement {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct CenterPopupProps {
     #[prop(default)]
+    /// Controlled visibility.
     pub visible: Prop<bool>,
     /// A press on the veil closes it (default true).
     #[prop(default = true)]
+    /// A press on the veil closes it.
     pub mask_closable: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -248,17 +261,23 @@ pub fn CenterPopup(props: CenterPopupProps, cx: Scope<CenterPopupEvent>) -> impl
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ModalProps {
     #[prop(default)]
+    /// Controlled visibility.
     pub visible: Prop<bool>,
     #[prop(default)]
+    /// Title text.
     pub title: Prop<Option<SharedString>>,
     /// Body text when no `children` are given.
     #[prop(default)]
+    /// Body text.
     pub content: Prop<Option<SharedString>>,
     /// A single full-width `知道了` (default) instead of `取消` + `确定`.
     #[prop(default = true)]
+    /// Single confirming button.
     pub simple: Prop<bool>,
     #[prop(default = true)]
+    /// Draw the close cross.
     pub show_close: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -267,6 +286,7 @@ pub struct ModalProps {
 pub enum ModalEvent {
     /// Visibility asked to change.
     #[args(visible)]
+    /// Emitted when the surface asks to open or close.
     VisibleChange(bool),
     /// The confirming button was pressed.
     Confirm,
@@ -358,12 +378,15 @@ pub fn Modal(props: ModalProps, cx: Scope<ModalEvent>) -> impl IntoElement {
 pub struct DialogOptions {
     /// Title line (default `提示`).
     #[prop(default)]
+    /// Title text.
     pub title: SharedString,
     /// Body text.
     #[prop(default)]
+    /// Body text.
     pub content: SharedString,
     /// Affirming button text (default `确定`).
     #[prop(default)]
+    /// Text of the confirming key.
     pub confirm_text: Option<SharedString>,
     /// Dismissing button text (default `取消`).
     #[prop(default)]
@@ -581,11 +604,14 @@ pub enum ToastIcon {
 pub struct ToastOptions {
     /// The text.
     #[prop(default)]
+    /// Body text.
     pub content: SharedString,
     #[prop(default)]
+    /// Leading glyph.
     pub icon: ToastIcon,
     /// Milliseconds on screen (default 2000; `loading` stays until cleared).
     #[prop(default)]
+    /// Milliseconds on screen.
     pub duration: Option<f64>,
 }
 
@@ -767,15 +793,21 @@ pub fn ToastHost(_props: ToastHostProps, _cx: Scope<NoEvent>) -> impl IntoElemen
 /// One button of an [`ActionSheet`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct ActionSheetAction {
+    /// Stable key.
     pub key: SharedString,
+    /// Draw the percent text.
     pub text: SharedString,
     #[prop(default)]
+    /// Second line of text.
     pub description: Option<SharedString>,
     #[prop(default)]
+    /// Destructive styling.
     pub danger: bool,
     #[prop(default)]
+    /// Bold text.
     pub bold: bool,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: bool,
 }
 
@@ -783,16 +815,20 @@ pub struct ActionSheetAction {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ActionSheetProps {
     #[prop(default)]
+    /// Controlled visibility.
     pub visible: Prop<bool>,
     /// Grey line above the buttons.
     #[prop(default)]
+    /// Trailing text.
     pub extra: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Action rows.
     pub actions: Prop<Vec<ActionSheetAction>>,
     /// Text of the cancel row (default `取消`).
     #[prop(default)]
     pub cancel_text: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -801,9 +837,11 @@ pub struct ActionSheetProps {
 pub enum ActionSheetEvent {
     /// An action was chosen.
     #[args(key)]
+    /// Emitted when a row is chosen.
     Select(SharedString),
     /// Visibility asked to change.
     #[args(visible)]
+    /// Emitted when the surface asks to open or close.
     VisibleChange(bool),
     /// The cancel row was pressed.
     Cancel,

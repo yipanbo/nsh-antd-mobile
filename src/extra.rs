@@ -13,13 +13,17 @@ use crate::tokens;
 /// One row of a [`Popover`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct PopoverAction {
+    /// Stable key.
     pub key: SharedString,
+    /// Draw the percent text.
     pub text: SharedString,
     /// Leading glyph (antd-mobile uses an icon).
     #[prop(default)]
+    /// Leading glyph.
     pub icon: Option<SharedString>,
     /// One disabled row above the rest (put it last).
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: bool,
 }
 
@@ -27,12 +31,16 @@ pub struct PopoverAction {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct PopoverProps {
     #[prop(default)]
+    /// Controlled visibility.
     pub visible: Prop<bool>,
     #[prop(default)]
+    /// Action rows.
     pub actions: Prop<Vec<PopoverAction>>,
     /// Which way the card hangs: `below` (default) or `above`.
     #[prop(default)]
+    /// Hang the card above the trigger.
     pub above: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -41,6 +49,7 @@ pub struct PopoverProps {
 pub enum PopoverEvent {
     /// An action was chosen.
     #[args(key)]
+    /// Emitted when a row is chosen.
     Select(SharedString),
     /// The trigger was pressed; the app flips `visible`.
     Toggle,
@@ -118,9 +127,12 @@ pub fn Popover(props: PopoverProps, cx: Scope<PopoverEvent>) -> impl IntoElement
 /// One segment.
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct SegmentedOption {
+    /// Current value.
     pub value: SharedString,
+    /// Label text.
     pub label: SharedString,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: bool,
 }
 
@@ -128,11 +140,14 @@ pub struct SegmentedOption {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct SegmentedProps {
     #[prop(default)]
+    /// Selectable options.
     pub options: Prop<Vec<SegmentedOption>>,
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Option<SharedString>>,
     /// Stretch to the full width (default true).
     #[prop(default = true)]
+    /// Fill the available width.
     pub block: Prop<bool>,
 }
 
@@ -140,6 +155,7 @@ pub struct SegmentedProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum SegmentedEvent {
     #[args(value)]
+    /// Emitted when the value changes.
     Change(SharedString),
 }
 
@@ -213,11 +229,15 @@ pub enum ResultStatus {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ResultProps {
     #[prop(default)]
+    /// Kind of result or error.
     pub status: Prop<ResultStatus>,
     #[prop(default)]
+    /// Title text.
     pub title: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Second line of text.
     pub description: Prop<Option<SharedString>>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -293,12 +313,15 @@ pub struct UploadFile {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ImageUploaderProps {
     #[prop(default)]
+    /// Uploaded files.
     pub files: Prop<Vec<UploadFile>>,
     /// Tile edge in points (default 80).
     #[prop(default = 80.0)]
+    /// Size step.
     pub size: Prop<f32>,
     /// Maximum tiles including the plus (default 0 = no limit).
     #[prop(default)]
+    /// Maximum tiles.
     pub max_count: Prop<usize>,
 }
 
@@ -309,6 +332,7 @@ pub enum ImageUploaderEvent {
     Upload,
     /// The `×` on a tile was pressed.
     #[args(url)]
+    /// Emitted when a tile is removed.
     Remove(SharedString),
 }
 
@@ -383,16 +407,21 @@ pub fn ImageUploader(props: ImageUploaderProps, cx: Scope<ImageUploaderEvent>) -
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct NumberKeyboardProps {
     #[prop(default)]
+    /// Controlled visibility.
     pub visible: Prop<bool>,
     #[prop(default)]
+    /// Title text.
     pub title: Prop<Option<SharedString>>,
     /// Decimal key instead of a blank cell (default false).
     #[prop(default)]
+    /// Offer a decimal key.
     pub decimal: Prop<bool>,
     #[prop(default)]
+    /// Text of the confirming key.
     pub confirm_text: Prop<Option<SharedString>>,
     /// Hide the confirm key (default false).
     #[prop(default)]
+    /// Hide the confirm key.
     pub hide_confirm: Prop<bool>,
 }
 
@@ -401,7 +430,9 @@ pub struct NumberKeyboardProps {
 pub enum NumberKeyboardEvent {
     /// A digit was pressed.
     #[args(key)]
+    /// Emitted when a key is pressed.
     Input(SharedString),
+    /// Emitted when the delete key is pressed.
     Delete,
     /// The confirm key was pressed.
     Confirm,
@@ -546,12 +577,15 @@ pub fn NumberKeyboard(
 pub struct PasscodeInputProps {
     /// How many digits (default 6).
     #[prop(default = 6)]
+    /// How many digits.
     pub length: Prop<usize>,
     /// Digits entered so far.
     #[prop(default)]
+    /// Current value.
     pub value: Prop<SharedString>,
     /// Underline instead of boxes (default false).
     #[prop(default)]
+    /// Draw underlines instead of cells.
     pub underline: Prop<bool>,
 }
 
@@ -560,7 +594,9 @@ pub struct PasscodeInputProps {
 pub enum PasscodeInputEvent {
     /// A digit was pressed on the attached keypad.
     #[args(key)]
+    /// Emitted when a key is pressed.
     Input(SharedString),
+    /// Emitted when the delete key is pressed.
     Delete,
 }
 
@@ -659,6 +695,7 @@ pub fn PasscodeInput(props: PasscodeInputProps, cx: Scope<PasscodeInputEvent>) -
 /// One letter of an [`IndexBar`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct IndexBarItem {
+    /// Active slide index.
     pub index: SharedString,
 }
 
@@ -666,9 +703,11 @@ pub struct IndexBarItem {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct IndexBarProps {
     #[prop(default)]
+    /// Rows, tabs or steps.
     pub items: Prop<Vec<IndexBarItem>>,
     /// Highlighted letter.
     #[prop(default)]
+    /// Highlighted entry.
     pub active: Prop<Option<SharedString>>,
 }
 
@@ -676,6 +715,7 @@ pub struct IndexBarProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum IndexBarEvent {
     #[args(index)]
+    /// Emitted when a row is chosen.
     Select(SharedString),
 }
 

@@ -22,9 +22,11 @@ pub struct AvatarProps {
     pub name: Prop<Option<SharedString>>,
     /// Box size in points (antd-mobile's default 44).
     #[prop(default = 44.0)]
+    /// Size step.
     pub size: Prop<f32>,
     /// Corner radius in points (default 4).
     #[prop(default = 4.0)]
+    /// Corner radius in points.
     pub radius: Prop<f32>,
     /// Content shown over the picture (a badge dot, say).
     pub children: Prop<Children>,
@@ -62,12 +64,14 @@ pub fn Avatar(props: AvatarProps) -> impl IntoElement {
 pub struct BadgeProps {
     /// Text in the bubble; empty with `dot` draws a dot.
     #[prop(default)]
+    /// Body text.
     pub content: Prop<Option<SharedString>>,
     /// A bare dot instead of text.
     #[prop(default)]
     pub dot: Prop<bool>,
     /// Bubble color, `#rrggbb` (default `--adm-color-highlight` = danger).
     #[prop(default)]
+    /// Color role.
     pub color: Prop<Option<SharedString>>,
     /// A white ring around the bubble.
     #[prop(default)]
@@ -166,12 +170,16 @@ pub enum TagFill {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct TagProps {
     #[prop(default)]
+    /// Color role.
     pub color: Prop<TagColor>,
     #[prop(default)]
+    /// Solid or outline.
     pub fill: Prop<TagFill>,
     /// A pill instead of the 2pt corners.
     #[prop(default)]
+    /// Fully rounded.
     pub round: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -217,13 +225,16 @@ pub fn Tag(props: TagProps) -> impl IntoElement {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct CardProps {
     #[prop(default)]
+    /// Title text.
     pub title: Prop<Option<SharedString>>,
     /// Content at the end of the header row.
     #[prop(default)]
+    /// Trailing text.
     pub extra: Prop<Option<SharedString>>,
     /// Draw the header's hairline separator (default true).
     #[prop(default = true)]
     pub header_divider: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -291,12 +302,16 @@ pub struct ImageProps {
     /// URL, asset or data URI.
     pub src: Prop<SharedString>,
     #[prop(default)]
+    /// Width in points.
     pub width: Prop<Option<f32>>,
     #[prop(default)]
+    /// Height in points.
     pub height: Prop<Option<f32>>,
     #[prop(default = 8.0)]
+    /// Corner radius in points.
     pub radius: Prop<f32>,
     #[prop(default)]
+    /// How the image fills its box.
     pub fit: Prop<ImageFit>,
 }
 
@@ -329,6 +344,7 @@ pub fn Image(props: ImageProps) -> impl IntoElement {
 pub struct EmptyProps {
     /// Caption under the picture (default "暂无数据").
     #[prop(default)]
+    /// Second line of text.
     pub description: Prop<Option<SharedString>>,
     /// Replace the built-in picture.
     #[prop(default)]
@@ -409,16 +425,20 @@ pub enum ErrorBlockStatus {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ErrorBlockProps {
     #[prop(default)]
+    /// Kind of result or error.
     pub status: Prop<ErrorBlockStatus>,
     #[prop(default)]
+    /// Title text.
     pub title: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Second line of text.
     pub description: Prop<Option<SharedString>>,
     /// Fill the screen: a 200pt picture, larger type, centered.
     #[prop(default)]
     pub full_page: Prop<bool>,
     /// Action buttons under the description.
     #[prop(default)]
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -499,12 +519,15 @@ pub fn ErrorBlock(props: ErrorBlockProps) -> impl IntoElement {
 pub struct SkeletonProps {
     /// A title block above the lines (default true).
     #[prop(default = true)]
+    /// Title text.
     pub title: Prop<bool>,
     /// Number of paragraph lines (default 3).
     #[prop(default = 3)]
+    /// Number of lines or rows.
     pub rows: Prop<u16>,
     /// The shimmer while it loads (default true).
     #[prop(default = true)]
+    /// Pulse while loading.
     pub animated: Prop<bool>,
 }
 
@@ -571,17 +594,22 @@ pub enum NoticeBarColor {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct NoticeBarProps {
     #[prop(default)]
+    /// Color role.
     pub color: Prop<NoticeBarColor>,
     /// Leading glyph (antd-mobile's icon slot).
     #[prop(default)]
+    /// Leading glyph.
     pub icon: Prop<Option<SharedString>>,
     /// Trailing content after the text.
     #[prop(default)]
+    /// Trailing text.
     pub extra: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Body text.
     pub content: Prop<SharedString>,
     /// Allow multi-line text instead of a single clipped line.
     #[prop(default)]
+    /// Wrap long text.
     pub wrap: Prop<bool>,
 }
 
@@ -663,15 +691,19 @@ pub fn NoticeBar(props: NoticeBarProps) -> impl IntoElement {
 pub struct ProgressBarProps {
     /// 0–100.
     #[prop(default)]
+    /// Progress from 0 to 100.
     pub percent: Prop<f32>,
     /// 8pt track with rounded ends.
     #[prop(default)]
+    /// Round both ends.
     pub rounded: Prop<bool>,
     /// Track thickness in points (default 8).
     #[prop(default = 8.0)]
+    /// Track thickness in points.
     pub track_width: Prop<f32>,
     /// Shows the percentage at the right.
     #[prop(default = true)]
+    /// Draw the percent text.
     pub text: Prop<bool>,
 }
 
@@ -714,9 +746,11 @@ pub fn ProgressBar(props: ProgressBarProps) -> impl IntoElement {
 pub struct ProgressCircleProps {
     /// 0–100.
     #[prop(default)]
+    /// Progress from 0 to 100.
     pub percent: Prop<f32>,
     /// Diameter in points (default 50).
     #[prop(default = 50.0)]
+    /// Size step.
     pub size: Prop<f32>,
 }
 
@@ -765,9 +799,11 @@ pub fn ProgressCircle(props: ProgressCircleProps) -> impl IntoElement {
 pub struct SpinLoadingProps {
     /// Diameter in points (default 32; Toast uses 48).
     #[prop(default = 32.0)]
+    /// Size step.
     pub size: Prop<f32>,
     /// Draw white (for a Toast) instead of `--adm-color-weak`.
     #[prop(default)]
+    /// White on dark backgrounds.
     pub white: Prop<bool>,
 }
 
@@ -793,6 +829,7 @@ pub fn SpinLoading(props: SpinLoadingProps) -> impl IntoElement {
 pub struct DotLoadingProps {
     /// Dot color; defaults to the text color.
     #[prop(default)]
+    /// Color role.
     pub color: Prop<Option<SharedString>>,
 }
 
@@ -825,9 +862,11 @@ pub fn DotLoading(props: DotLoadingProps) -> impl IntoElement {
 /// Props of [`Ellipsis`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct EllipsisProps {
+    /// Body text.
     pub content: Prop<SharedString>,
     /// Lines kept before clipping (default 1).
     #[prop(default = 1)]
+    /// Number of lines or rows.
     pub rows: Prop<u16>,
 }
 

@@ -167,4 +167,6 @@ fn native(registry: &mut Registry) {
     registry.register::<ActionSheet>();
     registry.register::<DialogHost>();
     registry.register::<ToastHost>();
+    registry.module::<dialog>();
+    registry.module::<toast>();
 }

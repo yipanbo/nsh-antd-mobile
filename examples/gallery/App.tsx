@@ -12,6 +12,7 @@ import {
   CollapsePanel,
   DatePicker,
   dialog,
+  DialogHost,
   Divider,
   DotLoading,
   Ellipsis,
@@ -22,20 +23,15 @@ import {
   FormItem,
   Grid,
   GridItem,
-  Image,
   ImageUploader,
-  IndexBar,
-  InfiniteScroll,
-  Input,
   List,
   ListItem,
   NavBar,
   NoticeBar,
-  NumberKeyboard,
   PageIndicator,
-  PasscodeInput,
-  Popup,
   Popover,
+  Popup,
+  PasscodeInput,
   ProgressBar,
   ProgressCircle,
   Radio,
@@ -45,13 +41,12 @@ import {
   SearchBar,
   Segmented,
   Selector,
-  SideBar,
-  Skeleton,
   Slider,
+  Skeleton,
   Space,
   SpinLoading,
-  Steps,
   Stepper,
+  Steps,
   Swiper,
   Switch,
   TabBar,
@@ -61,7 +56,6 @@ import {
   TimePicker,
   toast,
   ToastHost,
-  DialogHost,
   WaterMark,
 } from "nsh-antd-mobile";
 
@@ -75,7 +69,6 @@ export default function App() {
   const search = signal("");
   const note = signal("");
   const segmented = signal("day");
-  const tab = signal("one");
   const popup = signal(false);
   const sheet = signal(false);
   const dateOpen = signal(false);
@@ -83,7 +76,6 @@ export default function App() {
   const date = signal("2026-12-27");
   const time = signal("09:30");
   const checkedKeys = signal(["a"]);
-  const sideActive = signal("home");
   const country = signal(["cn"]);
 
   const listItems = [
@@ -93,15 +85,15 @@ export default function App() {
   ];
 
   const tabs = [
-    { key: "one", title: "列表" },
-    { key: "two", title: "表单" },
-    { key: "three", title: "反馈" },
+    { key: "list", title: "列表" },
+    { key: "form", title: "表单" },
+    { key: "feedback", title: "反馈" },
   ];
 
   const tabBar = [
     { key: "list", title: "组件", icon: "◫" },
     { key: "form", title: "表单", icon: "▤", badge: "2" },
-    { key: "me", title: "我的", icon: "☺" },
+    { key: "feedback", title: "反馈", icon: "☺" },
   ];
 
   const sheetActions = [
@@ -132,7 +124,7 @@ export default function App() {
       <View class="flex-1 overflow-y-auto">
         <NoticeBar content="按 ant-design-mobile v5.43 规范实现，浅色与深色同源。" color="info" />
 
-        <Tabs items={tabs} activeKey={page()} onChange={(key) => page(key)} />
+        <Tabs items={tabs} activeKey={page()} onChange={({ key }) => page.set(key)} />
 
         {page() === "list" ? (
           <View class="flex-col gap-3 py-3">
@@ -191,11 +183,7 @@ export default function App() {
             </List>
 
             <List header="选择列表" mode="card">
-              <CheckList
-                items={listItems}
-                value={checkedKeys()}
-                onChange={(value) => checkedKeys(value)}
-              />
+              <CheckList items={listItems} value={checkedKeys()} onChange={({ value }) => checkedKeys.set(value)} />
             </List>
 
             <Divider content="Data display" contentPosition="left" />
@@ -223,51 +211,48 @@ export default function App() {
           </View>
         ) : null}
 
-        {page() === "two" ? (
+        {page() === "form" ? (
           <View class="flex-col gap-3 py-3">
             <Divider content="Form" contentPosition="left" />
             <List header="输入" mode="card">
               <ListItem title="搜索">
-                <SearchBar value={search()} placeholder="搜索组件" showCancel onChange={(value) => search(value)} />
+                <SearchBar value={search()} placeholder="搜索组件" showCancel onChange={({ value }) => search.set(value)} />
               </ListItem>
               <ListItem title="姓名">
-                <Input value="张三" placeholder="请输入" onChange={() => {}} />
-              </ListItem>
-              <ListItem title="备注">
-                <TextArea value={note()} placeholder="多行输入" rows={3} maxLength={100} onChange={(value) => note(value)} />
+                <TextArea value={note()} placeholder="多行输入" rows={3} maxLength={100} onChange={({ value }) => note.set(value)} />
               </ListItem>
             </List>
 
             <Form layout="horizontal">
               <FormItem label="国家" required>
-                <Selector options={selectorOptions} value={country()} onChange={(value) => country(value)} />
+                <Selector options={selectorOptions} value={country()} onChange={({ value }) => country.set(value)} />
               </FormItem>
               <FormItem label="日期">
-                <Button size="small" fill="outline" label={date()} onPress={() => dateOpen(true)} />
+                <Button size="small" fill="outline" label={date()} onPress={() => dateOpen.set(true)} />
               </FormItem>
               <FormItem label="时间">
-                <Button size="small" fill="outline" label={time()} onPress={() => timeOpen(true)} />
+                <Button size="small" fill="outline" label={time()} onPress={() => timeOpen.set(true)} />
               </FormItem>
             </Form>
 
             <List header="选择" mode="card">
               <ListItem title="开关">
-                <Switch checked={switchOn()} onChange={(value) => switchOn(value)} />
+                <Switch checked={switchOn()} onChange={({ checked: next }) => switchOn.set(next)} />
               </ListItem>
               <ListItem title="复选框">
-                <Checkbox checked={checked()} onChange={(value) => checked(value)} />
+                <Checkbox checked={checked()} onChange={({ checked: next }) => checked.set(next)} />
               </ListItem>
               <ListItem title="单选框">
                 <Radio checked={true} onChange={() => {}} />
               </ListItem>
               <ListItem title="步进器">
-                <Stepper value={stepper()} min={0} max={9} onChange={(value) => stepper(value ?? 0)} />
+                <Stepper value={stepper()} min={0} max={9} onChange={({ value }) => stepper.set(value ?? 0)} />
               </ListItem>
               <ListItem title="滑块">
-                <Slider value={slider()} min={0} max={100} onChange={(value) => slider(value)} />
+                <Slider value={slider()} min={0} max={100} onChange={({ value }) => slider.set(value)} />
               </ListItem>
               <ListItem title="评分">
-                <Rate value={rate()} onChange={(value) => rate(value)} />
+                <Rate value={rate()} onChange={({ value }) => rate.set(value)} />
               </ListItem>
             </List>
 
@@ -279,7 +264,7 @@ export default function App() {
                   { value: "month", label: "月" },
                 ]}
                 value={segmented()}
-                onChange={(value) => segmented(value)}
+                onChange={({ value }) => segmented.set(value)}
               />
             </View>
 
@@ -295,27 +280,20 @@ export default function App() {
               </Collapse>
             </View>
             <View class="px-3">
-              <Steps
-                current={1}
-                items={[
-                  { title: "填写" },
-                  { title: "确认", description: "进行中" },
-                  { title: "完成" },
-                ]}
-              />
+              <Steps current={1} items={[{ title: "填写" }, { title: "确认", description: "进行中" }, { title: "完成" }]} />
             </View>
           </View>
         ) : null}
 
-        {page() === "three" ? (
+        {page() === "feedback" ? (
           <View class="flex-col gap-3 py-3">
             <Divider content="Feedback" contentPosition="left" />
             <View class="px-3 flex-col gap-2">
               <Button block color="primary" label="Toast 成功" onPress={() => toast.success("操作成功")} />
               <Button block fill="outline" label="Toast 失败" onPress={() => toast.fail("操作失败")} />
               <Button block fill="outline" label="Dialog 确认" onPress={() => dialog.confirm("确定删除这条记录？")} />
-              <Button block fill="outline" label="Popup" onPress={() => popup(true)} />
-              <Button block fill="outline" label="ActionSheet" onPress={() => sheet(true)} />
+              <Button block fill="outline" label="Popup" onPress={() => popup.set(true)} />
+              <Button block fill="outline" label="ActionSheet" onPress={() => sheet.set(true)} />
             </View>
 
             <Divider content="Result" contentPosition="left" />
@@ -350,12 +328,12 @@ export default function App() {
         <SafeArea position="bottom" />
       </View>
 
-      <TabBar items={tabBar} activeKey={page()} safeArea={true} onChange={(key) => page(key === "me" ? "three" : key)} />
+      <TabBar items={tabBar} activeKey={page()} safeArea={true} onChange={({ key }) => page.set(key)} />
 
-      <Popup visible={popup()} position="bottom" radius={8} closable={true} onVisibleChange={(v) => popup(v)} onClose={() => popup(false)}>
+      <Popup visible={popup()} position="bottom" radius={8} closable={true} onVisibleChange={({ visible }) => popup.set(visible)} onClose={() => popup.set(false)}>
         <View class="p-4">
           <View class="text-base mb-2">底部弹出层</View>
-          <Button block color="primary" label="关闭" onPress={() => popup(false)} />
+          <Button block color="primary" label="关闭" onPress={() => popup.set(false)} />
         </View>
       </Popup>
 
@@ -363,16 +341,36 @@ export default function App() {
         visible={sheet()}
         extra="请选择操作"
         actions={sheetActions}
-        onSelect={(key) => {
-          sheet(false);
+        onSelect={({ key }) => {
+          sheet.set(false);
           toast.show(key === "copy" ? "已复制" : "已删除");
         }}
-        onVisibleChange={(v) => sheet(v)}
-        onCancel={() => sheet(false)}
+        onVisibleChange={({ visible }) => sheet.set(visible)}
+        onCancel={() => sheet.set(false)}
       />
 
-      <DatePicker visible={dateOpen()} value={date()} title="选择日期" onConfirm={(value) => { date(value); dateOpen(false); }} onCancel={() => dateOpen(false)} onVisibleChange={(v) => dateOpen(v)} />
-      <TimePicker visible={timeOpen()} value={time()} title="选择时间" onConfirm={(value) => { time(value); timeOpen(false); }} onCancel={() => timeOpen(false)} onVisibleChange={(v) => timeOpen(v)} />
+      <DatePicker
+        visible={dateOpen()}
+        value={date()}
+        title="选择日期"
+        onConfirm={({ value }) => {
+          date.set(value);
+          dateOpen.set(false);
+        }}
+        onCancel={() => dateOpen.set(false)}
+        onVisibleChange={({ visible }) => dateOpen.set(visible)}
+      />
+      <TimePicker
+        visible={timeOpen()}
+        value={time()}
+        title="选择时间"
+        onConfirm={({ value }) => {
+          time.set(value);
+          timeOpen.set(false);
+        }}
+        onCancel={() => timeOpen.set(false)}
+        onVisibleChange={({ visible }) => timeOpen.set(visible)}
+      />
 
       <DialogHost />
       <ToastHost />
@@ -380,4 +378,4 @@ export default function App() {
   );
 }
 
-mount(<App />);
+mount(App);

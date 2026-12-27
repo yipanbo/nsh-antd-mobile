@@ -16,15 +16,19 @@ use crate::tokens;
 pub struct NavBarProps {
     /// Centered title.
     #[prop(default)]
+    /// Title text.
     pub title: Prop<Option<SharedString>>,
     /// Draw the `‹` back control (default true).
     #[prop(default = true)]
+    /// Draw the back control.
     pub back: Prop<bool>,
     /// Text after the arrow (default `返回`).
     #[prop(default)]
+    /// Text after the arrow.
     pub back_text: Prop<Option<SharedString>>,
     /// Trailing text (antd-mobile's `right` slot shortcut).
     #[prop(default)]
+    /// Trailing text.
     pub right: Prop<Option<SharedString>>,
 }
 
@@ -108,10 +112,13 @@ pub fn NavBar(props: NavBarProps, cx: Scope<NavBarEvent>) -> impl IntoElement {
 /// One tab of the [`TabBar`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct TabBarItem {
+    /// Stable key.
     pub key: SharedString,
+    /// Title text.
     pub title: SharedString,
     /// Leading glyph standing in for antd-mobile's icon.
     #[prop(default)]
+    /// Leading glyph.
     pub icon: Option<SharedString>,
     /// Red badge text (or an empty string for a dot).
     #[prop(default)]
@@ -122,9 +129,11 @@ pub struct TabBarItem {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct TabBarProps {
     #[prop(default)]
+    /// Rows, tabs or steps.
     pub items: Prop<Vec<TabBarItem>>,
     /// Key of the active tab.
     #[prop(default)]
+    /// Key of the active item.
     pub active_key: Prop<Option<SharedString>>,
     /// Pad for the home indicator (default true).
     #[prop(default = true)]
@@ -136,6 +145,7 @@ pub struct TabBarProps {
 pub enum TabBarEvent {
     /// A tab was pressed.
     #[args(key)]
+    /// Emitted when the value changes.
     Change(SharedString),
 }
 
@@ -229,7 +239,9 @@ pub fn TabBar(props: TabBarProps, cx: Scope<TabBarEvent>) -> impl IntoElement {
 /// `Tabs` children (antd-mobile's `Tab` panes).
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct TabItem {
+    /// Stable key.
     pub key: SharedString,
+    /// Title text.
     pub title: SharedString,
 }
 
@@ -237,12 +249,16 @@ pub struct TabItem {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct TabsProps {
     #[prop(default)]
+    /// Rows, tabs or steps.
     pub items: Prop<Vec<TabItem>>,
     #[prop(default)]
+    /// Key of the active item.
     pub active_key: Prop<Option<SharedString>>,
     /// `line` (default) or `capsule` tabs.
     #[prop(default)]
+    /// Capsule tabs.
     pub capsule: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -251,6 +267,7 @@ pub struct TabsProps {
 pub enum TabsEvent {
     /// A tab was pressed.
     #[args(key)]
+    /// Emitted when the value changes.
     Change(SharedString),
 }
 
@@ -342,11 +359,14 @@ pub fn Tabs(props: TabsProps, cx: Scope<TabsEvent>) -> impl IntoElement {
 /// One entry of a [`SideBar`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct SideBarItem {
+    /// Stable key.
     pub key: SharedString,
+    /// Title text.
     pub title: SharedString,
     #[prop(default)]
     pub badge: Option<SharedString>,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: bool,
 }
 
@@ -354,8 +374,10 @@ pub struct SideBarItem {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct SideBarProps {
     #[prop(default)]
+    /// Rows, tabs or steps.
     pub items: Prop<Vec<SideBarItem>>,
     #[prop(default)]
+    /// Key of the active item.
     pub active_key: Prop<Option<SharedString>>,
 }
 
@@ -363,6 +385,7 @@ pub struct SideBarProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum SideBarEvent {
     #[args(key)]
+    /// Emitted when the value changes.
     Change(SharedString),
 }
 
@@ -448,7 +471,9 @@ pub fn SideBar(props: SideBarProps, cx: Scope<SideBarEvent>) -> impl IntoElement
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct PageIndicatorProps {
     #[prop(default = 0)]
+    /// Active index.
     pub current: Prop<u16>,
+    /// Number of steps or dots.
     pub total: Prop<u16>,
 }
 
@@ -488,17 +513,22 @@ pub fn PageIndicator(props: PageIndicatorProps) -> impl IntoElement {
 pub struct SwiperProps {
     /// Slides, as images (antd-mobile's banner use).
     #[prop(default)]
+    /// Image URLs.
     pub images: Prop<Vec<SharedString>>,
     /// Controlled slide.
     #[prop(default = 0)]
+    /// Active slide index.
     pub index: Prop<u32>,
     /// Height in points (antd-mobile's default is 150).
     #[prop(default = 150.0)]
+    /// Height in points.
     pub height: Prop<f32>,
     /// Draw the page dots (default true).
     #[prop(default = true)]
+    /// Draw the page dots.
     pub indicator: Prop<bool>,
     #[prop(default)]
+    /// Wrap from the last slide to the first.
     pub looping: Prop<bool>,
 }
 
@@ -506,6 +536,7 @@ pub struct SwiperProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum SwiperEvent {
     #[args(index)]
+    /// Emitted when the value changes.
     Change(u32),
 }
 
@@ -580,10 +611,13 @@ pub fn Swiper(props: SwiperProps, cx: Scope<SwiperEvent>) -> impl IntoElement {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ImageViewerProps {
     #[prop(default)]
+    /// Controlled visibility.
     pub visible: Prop<bool>,
     #[prop(default)]
+    /// Image URLs.
     pub images: Prop<Vec<SharedString>>,
     #[prop(default)]
+    /// Active slide index.
     pub index: Prop<u32>,
 }
 
@@ -661,10 +695,13 @@ pub fn ImageViewer(props: ImageViewerProps, cx: Scope<ImageViewerEvent>) -> impl
 pub struct PullToRefreshProps {
     /// Shows the spinner row while true.
     #[prop(default)]
+    /// Show the spinner row.
     pub refreshing: Prop<bool>,
     /// Hint text while idle (default `下拉刷新`).
     #[prop(default)]
+    /// Hint while idle.
     pub pulling_text: Prop<Option<SharedString>>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -723,10 +760,13 @@ pub fn PullToRefresh(props: PullToRefreshProps) -> impl IntoElement {
 pub struct InfiniteScrollProps {
     /// More rows are on the way.
     #[prop(default)]
+    /// Show the spinner and refuse input.
     pub loading: Prop<bool>,
     /// No more rows.
     #[prop(default)]
+    /// No more rows.
     pub finished: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -776,16 +816,21 @@ pub fn InfiniteScroll(
 /// One option of a [`Dropdown`] menu.
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct DropdownOption {
+    /// Stable key.
     pub key: SharedString,
+    /// Draw the percent text.
     pub text: SharedString,
 }
 
 /// One menu of a [`Dropdown`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct DropdownItem {
+    /// Stable key.
     pub key: SharedString,
+    /// Title text.
     pub title: SharedString,
     #[prop(default)]
+    /// Selectable options.
     pub options: Vec<DropdownOption>,
 }
 
@@ -793,9 +838,11 @@ pub struct DropdownItem {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct DropdownProps {
     #[prop(default)]
+    /// Rows, tabs or steps.
     pub items: Prop<Vec<DropdownItem>>,
     /// Chosen option per menu key.
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Vec<SharedString>>,
 }
 
@@ -804,9 +851,11 @@ pub struct DropdownProps {
 pub enum DropdownEvent {
     /// A menu was opened or closed.
     #[args(key)]
+    /// Emitted when the trigger is pressed.
     Toggle(SharedString),
     /// An option was chosen.
     #[args(menu, value)]
+    /// Emitted when a row is chosen.
     Select(SharedString, SharedString),
 }
 

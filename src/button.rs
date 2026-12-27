@@ -63,28 +63,37 @@ pub enum ButtonShape {
 pub struct ButtonProps {
     /// `color`: default / primary / success / warning / danger.
     #[prop(default)]
+    /// Color role.
     pub color: Prop<ButtonColor>,
     /// `fill`: solid / outline / none.
     #[prop(default)]
+    /// Solid or outline.
     pub fill: Prop<ButtonFill>,
     /// `size`: mini / small / middle / large.
     #[prop(default)]
+    /// Size step.
     pub size: Prop<ButtonSize>,
     /// `shape`: default / rounded / rectangular.
     #[prop(default)]
+    /// Corner treatment.
     pub shape: Prop<ButtonShape>,
     /// Fills the available width.
     #[prop(default)]
+    /// Fill the available width.
     pub block: Prop<bool>,
     /// Dims to 40% and refuses presses.
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: Prop<bool>,
     /// Shows the spinner and refuses presses.
     #[prop(default)]
+    /// Show the spinner and refuse input.
     pub loading: Prop<bool>,
     /// Text shortcut; `children` wins when both are given.
     #[prop(default)]
+    /// Label text.
     pub label: Prop<Option<SharedString>>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -229,6 +238,7 @@ pub fn Button(props: ButtonProps, cx: Scope<ButtonEvent>) -> impl IntoElement {
 /// Props of [`ButtonGroup`] (a row of buttons sharing one panel).
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ButtonGroupProps {
+    /// Content.
     pub children: Prop<Children>,
 }
 

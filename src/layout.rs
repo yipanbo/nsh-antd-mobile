@@ -23,9 +23,11 @@ pub enum DividerContentPosition {
 pub struct DividerProps {
     /// Vertical rule for toolbars instead of a horizontal one.
     #[prop(default)]
+    /// Label above the control.
     pub vertical: Prop<bool>,
     /// Text in the middle of the line.
     #[prop(default)]
+    /// Body text.
     pub content: Prop<Option<SharedString>>,
     /// Where that text sits.
     #[prop(default)]
@@ -105,20 +107,27 @@ pub enum SpaceJustify {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct SpaceProps {
     #[prop(default)]
+    /// Row or column.
     pub direction: Prop<SpaceDirection>,
     /// Gap in points; antd-mobile's default is 8.
     #[prop(default = 8.0)]
+    /// Space between children, in points.
     pub gap: Prop<f32>,
     #[prop(default)]
+    /// Cross-axis alignment.
     pub align: Prop<SpaceAlign>,
     #[prop(default)]
+    /// Main-axis distribution.
     pub justify: Prop<SpaceJustify>,
     /// Wrap onto more lines when horizontal.
     #[prop(default)]
+    /// Wrap long text.
     pub wrap: Prop<bool>,
     /// Take the whole width instead of shrinking to content.
     #[prop(default)]
+    /// Fill the available width.
     pub block: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -164,10 +173,13 @@ pub fn Space(props: SpaceProps) -> impl IntoElement {
 pub struct GridProps {
     /// Equal columns. antd-mobile's default is 4.
     #[prop(default = 4)]
+    /// Column count or column data.
     pub columns: Prop<u16>,
     /// Gap between cells in points (antd-mobile's `--gap`, default 0).
     #[prop(default = 0.0)]
+    /// Space between children, in points.
     pub gap: Prop<f32>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -187,7 +199,9 @@ pub fn Grid(props: GridProps) -> impl IntoElement {
 pub struct GridItemProps {
     /// How many columns the cell takes (default 1).
     #[prop(default)]
+    /// How many columns to take.
     pub span: Prop<u16>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -216,9 +230,11 @@ pub enum SafeAreaPosition {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct SafeAreaProps {
     #[prop(default)]
+    /// Edge the panel slides from.
     pub position: Prop<SafeAreaPosition>,
     /// Multiplies the system inset (`--adm-safe-area-multiple`).
     #[prop(default = 1.0)]
+    /// Allow several selected.
     pub multiple: Prop<f32>,
 }
 
@@ -247,6 +263,7 @@ pub fn SafeArea(props: SafeAreaProps) -> impl IntoElement {
 /// One chip of a [`Footer`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct FooterChip {
+    /// Draw the percent text.
     pub text: SharedString,
     /// Draw it as a link chip (blue on the wathet fill).
     #[prop(default)]
@@ -258,11 +275,14 @@ pub struct FooterChip {
 pub struct FooterProps {
     /// Small print under the rule.
     #[prop(default)]
+    /// Label text.
     pub label: Prop<Option<SharedString>>,
     /// Bold line above the chips.
     #[prop(default)]
+    /// Body text.
     pub content: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Footer chip links.
     pub chips: Prop<Vec<FooterChip>>,
     /// Legal links, separated by " · ".
     #[prop(default)]

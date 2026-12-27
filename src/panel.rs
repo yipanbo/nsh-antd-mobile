@@ -11,6 +11,7 @@ use crate::tokens;
 /// Props of [`Collapse`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct CollapseProps {
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -29,12 +30,15 @@ pub fn Collapse(props: CollapseProps) -> impl IntoElement {
 /// Props of [`CollapsePanel`] (`Collapse.Panel`).
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct CollapsePanelProps {
+    /// Title text.
     pub title: Prop<SharedString>,
     /// Open on first render.
     #[prop(default)]
     pub expanded: Prop<bool>,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -43,6 +47,7 @@ pub struct CollapsePanelProps {
 pub enum CollapsePanelEvent {
     /// The panel opened or closed.
     #[args(expanded)]
+    /// Emitted when the trigger is pressed.
     Toggle(bool),
 }
 
@@ -109,8 +114,10 @@ pub fn CollapsePanel(props: CollapsePanelProps, cx: Scope<CollapsePanelEvent>) -
 /// One step of a [`Steps`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct StepItem {
+    /// Title text.
     pub title: SharedString,
     #[prop(default)]
+    /// Second line of text.
     pub description: Option<SharedString>,
 }
 
@@ -127,10 +134,13 @@ pub enum StepsDirection {
 pub struct StepsProps {
     /// Index of the active step; earlier steps read as done.
     #[prop(default)]
+    /// Active index.
     pub current: Prop<usize>,
     #[prop(default)]
+    /// Row or column.
     pub direction: Prop<StepsDirection>,
     #[prop(default)]
+    /// Rows, tabs or steps.
     pub items: Prop<Vec<StepItem>>,
 }
 

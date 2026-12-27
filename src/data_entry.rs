@@ -15,13 +15,17 @@ use crate::tokens;
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct InputProps {
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Placeholder text.
     pub placeholder: Prop<Option<SharedString>>,
     /// Masks the text (a password field).
     #[prop(default)]
+    /// Hide the characters.
     pub masked: Prop<bool>,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: Prop<bool>,
     /// Text alignment inside the field.
     #[prop(default)]
@@ -33,6 +37,7 @@ pub struct InputProps {
 pub enum InputEvent {
     /// The text changed.
     #[args(value)]
+    /// Emitted when the value changes.
     Change(String),
 }
 
@@ -70,16 +75,20 @@ pub fn Input(props: InputProps, cx: Scope<InputEvent>) -> impl IntoElement {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct TextAreaProps {
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Placeholder text.
     pub placeholder: Prop<Option<SharedString>>,
     /// Visible lines (antd-mobile's `rows`).
     #[prop(default = 3)]
+    /// Number of lines or rows.
     pub rows: Prop<u16>,
     /// Show the `n / max` counter under the field.
     #[prop(default)]
     pub show_count: Prop<bool>,
     #[prop(default = 140)]
+    /// Maximum characters.
     pub max_length: Prop<u16>,
 }
 
@@ -87,6 +96,7 @@ pub struct TextAreaProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum TextAreaEvent {
     #[args(value)]
+    /// Emitted when the value changes.
     Change(String),
 }
 
@@ -137,11 +147,14 @@ pub fn TextArea(props: TextAreaProps, cx: Scope<TextAreaEvent>) -> impl IntoElem
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct SearchBarProps {
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Placeholder text.
     pub placeholder: Prop<Option<SharedString>>,
     /// A `取消` button after the box.
     #[prop(default)]
+    /// Draw the cancel button.
     pub show_cancel: Prop<bool>,
 }
 
@@ -149,6 +162,7 @@ pub struct SearchBarProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum SearchBarEvent {
     #[args(value)]
+    /// Emitted when the value changes.
     Change(String),
     /// The `取消` button was pressed.
     Cancel,
@@ -216,15 +230,22 @@ pub fn SearchBar(props: SearchBarProps, cx: Scope<SearchBarEvent>) -> impl IntoE
 /// Props of [`Checkbox`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct CheckboxProps {
+    /// Text after the circle (optional; children also work).
+    #[prop(default)]
+    /// Label text.
     pub label: Prop<SharedString>,
     #[prop(default)]
+    /// Whether it is on.
     pub checked: Prop<bool>,
     #[prop(default)]
+    /// Draw the mixed state.
     pub indeterminate: Prop<bool>,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: Prop<bool>,
     /// Fill the row (content aligned to the start).
     #[prop(default)]
+    /// Fill the available width.
     pub block: Prop<bool>,
 }
 
@@ -232,6 +253,7 @@ pub struct CheckboxProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum CheckboxEvent {
     #[args(checked)]
+    /// Emitted when the value changes.
     Change(bool),
 }
 
@@ -283,10 +305,15 @@ pub fn Checkbox(props: CheckboxProps, cx: Scope<CheckboxEvent>) -> impl IntoElem
 /// Props of [`Radio`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct RadioProps {
+    /// Text after the circle (optional).
+    #[prop(default)]
+    /// Label text.
     pub label: Prop<SharedString>,
     #[prop(default)]
+    /// Whether it is on.
     pub checked: Prop<bool>,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: Prop<bool>,
 }
 
@@ -294,6 +321,7 @@ pub struct RadioProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum RadioEvent {
     #[args(checked)]
+    /// Emitted when the value changes.
     Change(bool),
 }
 
@@ -349,10 +377,13 @@ pub fn Radio(props: RadioProps, cx: Scope<RadioEvent>) -> impl IntoElement {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct SwitchProps {
     #[prop(default)]
+    /// Whether it is on.
     pub checked: Prop<bool>,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: Prop<bool>,
     #[prop(default)]
+    /// Show the spinner and refuse input.
     pub loading: Prop<bool>,
     /// `iOS`-like look is the default; `android` squares the thumb.
     #[prop(default)]
@@ -363,6 +394,7 @@ pub struct SwitchProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum SwitchEvent {
     #[args(checked)]
+    /// Emitted when the value changes.
     Change(bool),
 }
 
@@ -399,14 +431,19 @@ pub fn Switch(props: SwitchProps, cx: Scope<SwitchEvent>) -> impl IntoElement {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct StepperProps {
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Option<f64>>,
     #[prop(default = 0.0)]
+    /// Lowest allowed value.
     pub min: Prop<f64>,
     #[prop(default = f64::MAX)]
+    /// Highest allowed value.
     pub max: Prop<f64>,
     #[prop(default = 1.0)]
+    /// Increment between values.
     pub step: Prop<f64>,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: Prop<bool>,
     /// Digits shown (antd-mobile's `digits`).
     #[prop(default)]
@@ -417,6 +454,7 @@ pub struct StepperProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum StepperEvent {
     #[args(value)]
+    /// Emitted when the value changes.
     Change(Option<f64>),
 }
 
@@ -480,14 +518,19 @@ pub fn Stepper(props: StepperProps, cx: Scope<StepperEvent>) -> impl IntoElement
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct SliderProps {
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Option<f64>>,
     #[prop(default = 0.0)]
+    /// Lowest allowed value.
     pub min: Prop<f64>,
     #[prop(default = 100.0)]
+    /// Highest allowed value.
     pub max: Prop<f64>,
     #[prop(default = 1.0)]
+    /// Increment between values.
     pub step: Prop<f64>,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: Prop<bool>,
     /// Tick marks across the track.
     #[prop(default)]
@@ -498,7 +541,9 @@ pub struct SliderProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum SliderEvent {
     #[args(value)]
+    /// Emitted when the value changes.
     Change(f64),
+    /// Emitted when a drag ends.
     #[args(value)]
     ChangeEnd(f64),
 }
@@ -536,10 +581,13 @@ pub fn Slider(props: SliderProps, cx: Scope<SliderEvent>) -> impl IntoElement {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct RateProps {
     #[prop(default)]
+    /// Current value.
     pub value: Prop<f64>,
     #[prop(default = 5)]
+    /// Number of stars.
     pub count: Prop<u16>,
     #[prop(default)]
+    /// Show the value without accepting input.
     pub readonly: Prop<bool>,
     /// Allow half stars.
     #[prop(default)]
@@ -550,6 +598,7 @@ pub struct RateProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum RateEvent {
     #[args(value)]
+    /// Emitted when the value changes.
     Change(f64),
 }
 
@@ -585,11 +634,15 @@ pub fn Rate(props: RateProps, cx: Scope<RateEvent>) -> impl IntoElement {
 /// One option of a [`Selector`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct SelectorOption {
+    /// Current value.
     pub value: SharedString,
+    /// Label text.
     pub label: SharedString,
     #[prop(default)]
+    /// Second line of text.
     pub description: Option<SharedString>,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: bool,
 }
 
@@ -597,15 +650,19 @@ pub struct SelectorOption {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct SelectorProps {
     #[prop(default)]
+    /// Selectable options.
     pub options: Prop<Vec<SelectorOption>>,
     /// Selected values.
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Vec<SharedString>>,
     /// Allow more than one checked option.
     #[prop(default)]
+    /// Allow several selected.
     pub multiple: Prop<bool>,
     /// Columns of the grid (antd-mobile's `columns`, default 3).
     #[prop(default = 3)]
+    /// Column count or column data.
     pub columns: Prop<u16>,
 }
 
@@ -613,6 +670,7 @@ pub struct SelectorProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum SelectorEvent {
     #[args(value)]
+    /// Emitted when the value changes.
     Change(Vec<SharedString>),
 }
 
@@ -701,7 +759,9 @@ pub enum FormLayout {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct FormProps {
     #[prop(default)]
+    /// Horizontal or vertical labels.
     pub layout: Prop<FormLayout>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -724,19 +784,25 @@ pub fn Form(props: FormProps) -> impl IntoElement {
 /// Props of [`FormItem`] (`Form.Item`).
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct FormItemProps {
+    /// Label text.
     pub label: Prop<SharedString>,
     /// Draws the red `*` before the label.
     #[prop(default)]
+    /// Mark the label as required.
     pub required: Prop<bool>,
     /// Grey hint under the label.
     #[prop(default)]
+    /// Grey help line.
     pub help: Prop<Option<SharedString>>,
     /// Red validation message under the control.
     #[prop(default)]
+    /// Error line.
     pub error: Prop<Option<SharedString>>,
     /// Vertical keeps the label above the control.
     #[prop(default)]
+    /// Label above the control.
     pub vertical: Prop<bool>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -800,7 +866,9 @@ pub fn FormItem(props: FormItemProps) -> impl IntoElement {
 /// One option of one [`Picker`] column.
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct PickerOption {
+    /// Current value.
     pub value: SharedString,
+    /// Label text.
     pub label: SharedString,
 }
 
@@ -809,13 +877,17 @@ pub struct PickerOption {
 pub struct PickerProps {
     /// Columns of options (antd-mobile takes an array of columns).
     #[prop(default)]
+    /// Column count or column data.
     pub columns: Prop<Vec<Vec<PickerOption>>>,
     /// Chosen value per column.
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Vec<SharedString>>,
     #[prop(default)]
+    /// Controlled visibility.
     pub visible: Prop<bool>,
     #[prop(default)]
+    /// Title text.
     pub title: Prop<Option<SharedString>>,
 }
 
@@ -824,9 +896,11 @@ pub struct PickerProps {
 pub enum PickerEvent {
     /// The sheet asked to close.
     #[args(visible)]
+    /// Emitted when the surface asks to open or close.
     VisibleChange(bool),
     /// `确定` was pressed with these values.
     #[args(value)]
+    /// Emitted when the confirm key or button is used.
     Confirm(Vec<SharedString>),
     /// `取消` was pressed.
     Cancel,

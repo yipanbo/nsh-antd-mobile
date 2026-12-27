@@ -114,17 +114,22 @@ fn picker_sheet(
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct DatePickerProps {
     #[prop(default)]
+    /// Controlled visibility.
     pub visible: Prop<bool>,
     /// `YYYY-MM-DD`; today when empty.
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Title text.
     pub title: Prop<Option<SharedString>>,
     /// Earliest year in the year column (default 1950).
     #[prop(default = 1950)]
+    /// Earliest year.
     pub min_year: Prop<i32>,
     /// Latest year in the year column (default 2050).
     #[prop(default = 2050)]
+    /// Latest year.
     pub max_year: Prop<i32>,
 }
 
@@ -133,10 +138,13 @@ pub struct DatePickerProps {
 pub enum DatePickerEvent {
     /// Visibility asked to change.
     #[args(visible)]
+    /// Emitted when the surface asks to open or close.
     VisibleChange(bool),
     /// Confirmed a date, `YYYY-MM-DD`.
     #[args(value)]
+    /// Emitted when the confirm key or button is used.
     Confirm(SharedString),
+    /// Emitted when the cancel action is used.
     Cancel,
 }
 
@@ -225,14 +233,18 @@ pub fn DatePicker(props: DatePickerProps, cx: Scope<DatePickerEvent>) -> impl In
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct TimePickerProps {
     #[prop(default)]
+    /// Controlled visibility.
     pub visible: Prop<bool>,
     /// `HH:mm`; now when empty.
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Title text.
     pub title: Prop<Option<SharedString>>,
     /// Minute step (default 1).
     #[prop(default = 1)]
+    /// Minute increment.
     pub minute_step: Prop<u16>,
 }
 
@@ -240,10 +252,13 @@ pub struct TimePickerProps {
 #[derive(Debug, Clone, PartialEq, Event)]
 pub enum TimePickerEvent {
     #[args(visible)]
+    /// Emitted when the surface asks to open or close.
     VisibleChange(bool),
     /// Confirmed a time, `HH:mm`.
     #[args(value)]
+    /// Emitted when the confirm key or button is used.
     Confirm(SharedString),
+    /// Emitted when the cancel action is used.
     Cancel,
 }
 
@@ -316,12 +331,15 @@ pub fn TimePicker(props: TimePickerProps, cx: Scope<TimePickerEvent>) -> impl In
 pub struct CalendarProps {
     /// Selected day, `YYYY-MM-DD`.
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Option<SharedString>>,
     /// Month shown, `YYYY-MM`; the selected day's month when empty.
     #[prop(default)]
+    /// Month to show.
     pub month: Prop<Option<SharedString>>,
     /// Show the Today / month switch (default true).
     #[prop(default = true)]
+    /// Show the month switcher.
     pub show_header: Prop<bool>,
 }
 
@@ -330,9 +348,11 @@ pub struct CalendarProps {
 pub enum CalendarEvent {
     /// A day was picked, `YYYY-MM-DD`.
     #[args(value)]
+    /// Emitted when a row is chosen.
     Select(SharedString),
     /// The shown month changed, `YYYY-MM`.
     #[args(month)]
+    /// Emitted when the shown month changes.
     MonthChange(SharedString),
 }
 

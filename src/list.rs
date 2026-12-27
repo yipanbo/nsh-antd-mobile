@@ -19,9 +19,12 @@ pub enum ListMode {
 pub struct ListProps {
     /// Grey caption above the rows.
     #[prop(default)]
+    /// Caption above the rows.
     pub header: Prop<Option<SharedString>>,
     #[prop(default)]
+    /// Default rows or a card.
     pub mode: Prop<ListMode>,
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -72,24 +75,31 @@ pub fn List(props: ListProps) -> impl IntoElement {
 /// Props of [`ListItem`] (`List.Item`).
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct ListItemProps {
+    /// Title text.
     pub title: Prop<SharedString>,
     /// 13pt grey line under the title.
     #[prop(default)]
+    /// Second line of text.
     pub description: Prop<Option<SharedString>>,
     /// Leading content (an icon, an avatar, a checkbox).
     #[prop(default)]
+    /// Leading slot.
     pub prefix: Prop<Option<Slot>>,
     /// Trailing 15pt grey text.
     #[prop(default)]
+    /// Trailing text.
     pub extra: Prop<Option<SharedString>>,
     /// Draw the `›` chevron.
     #[prop(default)]
+    /// Draw the trailing arrow.
     pub arrow: Prop<bool>,
     /// Refuses presses and dims to 40%.
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: Prop<bool>,
     /// Trailing content after `extra`.
     #[prop(default)]
+    /// Content.
     pub children: Prop<Children>,
 }
 
@@ -175,11 +185,15 @@ pub fn ListItem(props: ListItemProps, cx: Scope<ListItemEvent>) -> impl IntoElem
 /// One row of a [`CheckList`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 pub struct CheckListItem {
+    /// Stable key.
     pub key: SharedString,
+    /// Title text.
     pub title: SharedString,
     #[prop(default)]
+    /// Second line of text.
     pub description: Option<SharedString>,
     #[prop(default)]
+    /// Dim to 40% and refuse input.
     pub disabled: bool,
 }
 
@@ -187,15 +201,19 @@ pub struct CheckListItem {
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct CheckListProps {
     #[prop(default)]
+    /// Rows, tabs or steps.
     pub items: Prop<Vec<CheckListItem>>,
     /// Checked keys.
     #[prop(default)]
+    /// Current value.
     pub value: Prop<Vec<SharedString>>,
     /// Only one row checked at a time (radio look).
     #[prop(default)]
+    /// Only one row checked.
     pub single: Prop<bool>,
     /// Grey caption above the rows.
     #[prop(default)]
+    /// Caption above the rows.
     pub header: Prop<Option<SharedString>>,
 }
 
@@ -204,6 +222,7 @@ pub struct CheckListProps {
 pub enum CheckListEvent {
     /// The new checked keys.
     #[args(value)]
+    /// Emitted when the value changes.
     Change(Vec<SharedString>),
 }
 
