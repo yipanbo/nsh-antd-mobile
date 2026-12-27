@@ -1,0 +1,6 @@
+/target
+**/target
+.nsh
+**/.nsh
+.DS_Store
+node_modules

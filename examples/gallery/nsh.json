@@ -1,0 +1,12 @@
+{
+  "name": "nsh-antd-mobile gallery",
+  "id": "com.example.nshantdmobilegallery",
+  "version": "1.0.0",
+  "build": 1,
+  "theme": "../../themes/antd-mobile.json",
+  "dependencies": {
+    "nsh-antd-mobile": {
+      "path": "../.."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[package]
+name = "nsh-antd-mobile"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Ant Design Mobile components for Native Shell (one Rust nshm, Rust + TSX)"
+keywords = ["nshm", "ui", "ant-design-mobile", "components", "mobile"]
+repository = "https://github.com/yipanbo/nsh-antd-mobile"
+
+[dependencies]
+nsh-core = "0.7.2"
+nsh-base = "0.7.2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
