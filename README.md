@@ -1,6 +1,8 @@
 # nsh-antd-mobile
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![crates.io](https://img.shields.io/crates/v/nsh-antd-mobile.svg)](https://crates.io/crates/nsh-antd-mobile)
+[![docs.rs](https://docs.rs/nsh-antd-mobile/badge.svg)](https://docs.rs/nsh-antd-mobile)
 [![Native Shell](https://img.shields.io/badge/Native%20Shell-0.7.2-green.svg)](https://nsh.dev)
 
 Ant Design **Mobile** components for [Native Shell (NSH)](https://nsh.dev) — **one Rust implementation, usable from both Rust and TSX apps**.
